@@ -12,7 +12,7 @@
 
   // 2. זרימת תנועה בפתיחה: נתיבים וכלי רכב שנעים על קווי הכביש
   var hero = document.querySelector('section[style*="height: 640px"], section[style*="height: 700px"]');
-  if (hero) {
+  if (hero && !hero.querySelector('.mk-hero-img')) {
     var dark = /height: 700px/.test(hero.getAttribute('style'));
     var lane = dark ? 'rgba(255,255,255,.35)' : 'rgba(45,68,112,.35)';
     var k = window.innerWidth < 900 ? 2.4 : 1;
