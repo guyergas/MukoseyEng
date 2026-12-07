@@ -25,9 +25,8 @@ html,body{background:var(--bg);color:var(--text);transition:background .3s,color
 footer a[href$=".html"]{color:inherit;text-decoration:none}footer a[href$=".html"]:hover{color:#F2B33D}@media (max-width:700px){.mk-slider{gap:0}.mk-arrow{display:none!important}.mk-page{padding:0 2px}.mk-slide{padding:0 4px}.mk-slide>div{height:64px!important;padding:8px 10px!important}}:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:700px){.mk-career li{grid-template-columns:1fr!important;gap:4px!important}}
-.mk-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}.mk-lang:hover{border-color:#F2B33D;color:#F2B33D}.mk-back{color:var(--link);text-decoration:none;font-size:15px}.mk-back:hover{color:#F2B33D}html[dir=rtl] .mk-back::before{content:"→ "}html[dir=ltr] .mk-back::before{content:"← "}header nav,header [style*="gap"]{align-items:center}@media (max-width:700px){header [style*="gap"]{gap:12px!important;font-size:14px}.mk-theme,.mk-lang{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}}
+.mk-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}.mk-lang:hover{border-color:#F2B33D;color:#F2B33D}@media (max-width:700px){.mk-member{flex-direction:column;align-items:flex-start!important}}.mk-back{color:var(--link);text-decoration:none;font-size:15px}.mk-back:hover{color:#F2B33D}html[dir=rtl] .mk-back::before{content:"→ "}html[dir=ltr] .mk-back::before{content:"← "}header nav,header [style*="gap"]{align-items:center}@media (max-width:700px){header [style*="gap"]{gap:12px!important;font-size:14px}.mk-theme,.mk-lang{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}}
 </style>
-
 <link rel="alternate" hreflang="en" href="projects-en.html"><link rel="alternate" hreflang="he" href="projects.html">
 </head>
 <body style="margin: 0">
@@ -64,7 +63,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 @media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
-<script src="assets/js/motion.js?v=1796659449" defer></script><style>
+<script src="assets/js/motion.js?v=1796660074" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}
