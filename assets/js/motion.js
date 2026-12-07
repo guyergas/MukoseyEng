@@ -1,0 +1,69 @@
+// אלמנטים דינמיים – מוקוסאי הנדסה. כל התנועה מושבתת כשהמשתמש ביקש להפחית תנועה.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. כותרת עליונה דביקה שמתכווצת ומקבלת צל בגלילה
+  var header = document.querySelector('header');
+  if (header) {
+    header.classList.add('mk-header');
+    var onScroll = function () { header.classList.toggle('mk-scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
+  // 2. זרימת תנועה בפתיחה: נתיבים וכלי רכב שנעים על קווי הכביש
+  var hero = document.querySelector('section[style*="height: 640px"], section[style*="height: 700px"]');
+  if (hero) {
+    var dark = /height: 700px/.test(hero.getAttribute('style'));
+    var lane = dark ? 'rgba(255,255,255,.35)' : 'rgba(45,68,112,.35)';
+    var car = '#F2B33D', car2 = dark ? '#FFFFFF' : '#2D4470';
+    var paths = [
+      'M-100 520 C 300 460, 520 300, 1600 120',
+      'M-100 560 C 320 500, 560 340, 1600 170',
+      'M-100 600 C 340 540, 600 380, 1600 220',
+      'M-100 300 C 400 330, 900 420, 1600 640'
+    ];
+    var svg = '<svg class="mk-flow" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+    paths.forEach(function (d, i) {
+      svg += '<path id="mkp' + i + '" d="' + d + '" fill="none" stroke="' + lane + '" stroke-width="' + (i === 1 ? 2.5 : 1.2) + '"' + (i === 1 ? ' stroke-dasharray="24 18" class="mk-dash"' : '') + '/>';
+    });
+    if (!reduce) {
+      var cars = [[0, 9, 0, car], [0, 9, 3.5, car2], [2, 11, 1, car2], [2, 11, 6, car], [3, 13, 2, car], [3, 13, 8, car2], [1, 10, 5, car]];
+      cars.forEach(function (c) {
+        svg += '<circle r="5" fill="' + c[3] + '"><animateMotion dur="' + c[1] + 's" begin="' + c[2] + 's" repeatCount="indefinite"><mpath href="#mkp' + c[0] + '"/></animateMotion></circle>';
+      });
+    }
+    svg += '</svg>';
+    hero.style.position = 'relative'; hero.style.overflow = 'hidden';
+    hero.insertAdjacentHTML('afterbegin', svg);
+  }
+
+  if (reduce) return;
+
+  // 3. מספרים שעולים כשהם נכנסים למסך (השנה נשארת כמו שהיא)
+  var nums = [].filter.call(document.querySelectorAll('div, span'), function (el) {
+    return el.children.length === 0 && /^\d{1,3}\+?$/.test(el.textContent.trim());
+  });
+  var countObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      countObs.unobserve(e.target);
+      var el = e.target, txt = el.textContent.trim(), plus = txt.slice(-1) === '+', end = parseInt(txt, 10), t0 = null;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / 1400, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v + (plus ? '+' : '');
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  nums.forEach(function (n) { countObs.observe(n); });
+
+  // 4. כניסה עדינה של קטעים בגלילה
+  var secs = [].slice.call(document.querySelectorAll('main > section, body > div > section')).slice(1);
+  if (!secs.length) secs = [].slice.call(document.querySelectorAll('section')).slice(1);
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('mk-in'); revObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  secs.forEach(function (s) { s.classList.add('mk-reveal'); revObs.observe(s); });
+})();
