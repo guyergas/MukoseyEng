@@ -30,15 +30,15 @@ section[style*="height: 640px"]>div,section[style*="height: 700px"]>div{z-index:
 div:hover>[style*="aspect-ratio: 4 / "] img{transform:scale(1.06)}
 img[src*="clients/"]{transition:transform .3s}
 img[src*="clients/"]:hover{transform:scale(1.05)}
-.mk-slider{display:flex;align-items:center;gap:12px;margin-top:32px}.mk-view{overflow:hidden;flex:1;direction:ltr}.mk-track{display:flex}.mk-slide{flex:0 0 25%;padding:0 8px;box-sizing:border-box;direction:rtl}.mk-arrow{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C9D3E1;background:#fff;color:#1C2B47;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}.mk-arrow:hover{background:#F2B33D;border-color:#F2B33D}@media (max-width:700px){.mk-slide{flex-basis:50%}}
-.mk-pwrap{display:flex;gap:20px;align-items:center;margin-top:40px}.mk-pview{flex:1;overflow:hidden;transition:height .3s}.mk-ptrack{transition:transform .7s cubic-bezier(.6,0,.2,1)}.mk-page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}.mk-pnav{display:flex;flex-direction:column;align-items:center;gap:10px}.mk-pnav .mk-arrow{font-size:20px}.mk-dots{display:flex;flex-direction:column;gap:6px}.mk-dots i{width:6px;height:6px;border-radius:50%;background:#C9D3E1;transition:background .3s,transform .3s}.mk-dots i.on{background:#F2B33D;transform:scale(1.4)}@media (max-width:700px){.mk-page{grid-template-columns:1fr}}
+.mk-slider{display:flex;align-items:center;gap:12px;margin-top:32px}.mk-view{overflow:hidden;flex:1}.mk-track{display:flex}.mk-slide{flex:0 0 25%;padding:0 8px;box-sizing:border-box;direction:rtl}.mk-arrow{direction:ltr;unicode-bidi:isolate;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C9D3E1;background:#fff;color:#1C2B47;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}.mk-arrow:hover{background:#F2B33D;border-color:#F2B33D}@media (max-width:700px){.mk-slide{flex-basis:50%}}
+.mk-pouter{margin-top:40px}.mk-pslider{margin-top:0}.mk-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start;padding:0 4px;box-sizing:border-box}.mk-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}.mk-dots i{width:8px;height:8px;border-radius:50%;background:#C9D3E1;cursor:pointer;transition:background .3s,transform .3s}.mk-dots i.on{background:#F2B33D;transform:scale(1.4)}@media (max-width:700px){.mk-page{grid-template-columns:1fr}}
 .mk-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .mk-reveal.mk-in{opacity:1;transform:none}
 a[style*="padding: 16px"],a[style*="padding: 15px"],a[style*="padding: 18px"]{transition:transform .2s,box-shadow .2s}
 a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="padding: 18px"]:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(28,43,71,.2)}
 @media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
 </style>
-<script src="assets/js/motion.js?v=1796633385" defer></script><style>
+<script src="assets/js/motion.js?v=1796633666" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}

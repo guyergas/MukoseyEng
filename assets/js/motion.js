@@ -93,7 +93,7 @@
     i += d;
     if (i < 0) { i = n; go(0, true); i = n - 1; }
     track.style.transition = instant || reduce ? 'none' : 'transform .6s ease';
-    track.style.transform = 'translateX(' + (-i * 100 / per()) + '%)';
+    track.style.transform = 'translateX(' + (i * 100 / per()) + '%)';
     if (i >= n) setTimeout(function () { i = 0; go(0, true); }, 620);
   };
   next.onclick = function () { go(1); }; prev.onclick = function () { go(-1); };
@@ -104,22 +104,22 @@
   start(); go(0, true);
 })();
 
-// 6. פרויקטים: עמודים של 3 (1 בטלפון), גלילה למעלה ולמטה
+// 6. פרויקטים: עמודים של 3 (1 בטלפון), דפדוף אופקי
 (function () {
   var grid = document.querySelector('.mk-projects');
   if (!grid) return;
   var items = [].slice.call(grid.children);
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wrap = document.createElement('div'); wrap.className = 'mk-pwrap';
-  var view = document.createElement('div'); view.className = 'mk-pview';
-  var track = document.createElement('div'); track.className = 'mk-ptrack';
-  var nav = document.createElement('div'); nav.className = 'mk-pnav';
-  var up = document.createElement('button'), down = document.createElement('button'), dots = document.createElement('div');
-  up.className = down.className = 'mk-arrow'; up.innerHTML = '&#8963;'; down.innerHTML = '&#8964;';
-  up.setAttribute('aria-label', 'פרויקטים קודמים'); down.setAttribute('aria-label', 'פרויקטים הבאים'); dots.className = 'mk-dots';
-  nav.appendChild(up); nav.appendChild(dots); nav.appendChild(down);
-  view.appendChild(track); wrap.appendChild(view); wrap.appendChild(nav);
-  grid.replaceWith(wrap);
+  var outer = document.createElement('div'); outer.className = 'mk-pouter';
+  var wrap = document.createElement('div'); wrap.className = 'mk-slider mk-pslider';
+  var view = document.createElement('div'); view.className = 'mk-view';
+  var track = document.createElement('div'); track.className = 'mk-track';
+  var prev = document.createElement('button'), next = document.createElement('button'), dots = document.createElement('div');
+  prev.className = next.className = 'mk-arrow'; prev.innerHTML = '&#8250;'; next.innerHTML = '&#8249;';
+  prev.setAttribute('aria-label', 'פרויקטים קודמים'); next.setAttribute('aria-label', 'פרויקטים הבאים'); dots.className = 'mk-dots';
+  view.appendChild(track); wrap.appendChild(prev); wrap.appendChild(view); wrap.appendChild(next);
+  outer.appendChild(wrap); outer.appendChild(dots);
+  grid.replaceWith(outer);
   var pages = [], i = 0, per = 0;
   var build = function () {
     var p = window.innerWidth < 700 ? 1 : 3;
@@ -128,24 +128,22 @@
     for (var k = 0; k < items.length; k += per) {
       var pg = document.createElement('div'); pg.className = 'mk-page';
       items.slice(k, k + per).forEach(function (it) { pg.appendChild(it); });
-      track.appendChild(pg); pages.push(pg); dots.appendChild(document.createElement('i'));
+      track.appendChild(pg); pages.push(pg);
+      var d = document.createElement('i'); (function (n) { d.onclick = function () { i = n; layout(); }; })(pages.length - 1); dots.appendChild(d);
     }
     i = 0; layout();
   };
   var layout = function () {
-    var h = Math.max.apply(null, pages.map(function (p) { return p.offsetHeight; }));
-    pages.forEach(function (p) { p.style.height = h + 'px'; });
-    view.style.height = h + 'px';
-    track.style.transform = 'translateY(' + (-i * h) + 'px)';
+    track.style.transition = reduce ? 'none' : 'transform .7s cubic-bezier(.6,0,.2,1)';
+    track.style.transform = 'translateX(' + (i * 100) + '%)';
     [].forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : ''; });
   };
   var go = function (d) { i = (i + d + pages.length) % pages.length; layout(); };
-  up.onclick = function () { go(-1); }; down.onclick = function () { go(1); };
+  prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
   window.addEventListener('resize', build);
-  window.addEventListener('load', function () { per = 0; build(); });
   build();
   var timer = null, start = function () { if (!reduce) timer = setInterval(function () { go(1); }, 5000); };
-  wrap.addEventListener('mouseenter', function () { clearInterval(timer); });
-  wrap.addEventListener('mouseleave', start);
+  outer.addEventListener('mouseenter', function () { clearInterval(timer); });
+  outer.addEventListener('mouseleave', start);
   start();
 })();
