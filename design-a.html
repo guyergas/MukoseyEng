@@ -17,7 +17,7 @@ a{color:#2D4470}a:hover{color:#1C2B47}
 .mk-header>div{transition:padding .3s}
 .mk-scrolled{box-shadow:0 6px 24px rgba(28,43,71,.12)}
 .mk-scrolled>div{padding-top:12px!important;padding-bottom:12px!important}
-.mk-flow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.mk-flow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .mk-flow+*,.mk-flow~div{z-index:2}
 section[style*="height: 640px"]>div,section[style*="height: 700px"]>div{z-index:2}
 @keyframes mkdash{to{stroke-dashoffset:-420}}
@@ -44,7 +44,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
  [style*="repeat(12"]>*{grid-column:auto!important}
  h1{font-size:46px!important}
  section[style*="height: 640px"],section[style*="height: 700px"]{height:auto!important;min-height:520px}
- section[style*="height: 640px"] .mk-flow{height:280px;bottom:auto}
+ section[style*="height: 640px"] .mk-flow,section[style*="height: 640px"] .mk-hero-img{height:280px!important;bottom:auto}
  section[style*="height: 640px"]{min-height:0!important;background:linear-gradient(#C9D3E1 0 280px,#fff 280px)!important;padding-top:280px}
  section[style*="height: 640px"]>div[style*="absolute; bottom"]{position:static!important;width:100%!important;padding:32px 24px!important}
  header nav{gap:18px!important;font-size:15px!important}
@@ -63,7 +63,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 </div>
 </header>
 <section style="position: relative; height: 640px; background: #C9D3E1">
-<div style="position: absolute; top: 24px; left: 48px; font-size: 14px; color: #3E4A5E">צילום רחפן רחב של צומת או מחלף מפרויקט של החברה</div>
+<img class="mk-hero-img" src="https://images.unsplash.com/photo-1691635187966-3795fd20fb77?fm=jpg&amp;q=70&amp;w=2000&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0"><div class="mk-hero-img" style="position: absolute; inset: 0; background: rgba(28,43,71,.25); z-index: 0"></div><div style="position: absolute; top: 24px; left: 48px; font-size: 12px; color: #FFFFFF; z-index: 2">תמונת דוגמה (Unsplash)</div>
 <div style="position: absolute; bottom: -1px; right: 0; width: 58%; background: #FFFFFF; padding: 56px 48px 48px 64px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 72px; line-height: 1; letter-spacing: -0.02em; color: #1C2B47; font-weight: 800">תכנון תחבורה <span style="font-weight: 300">שמבין את המזמין</span></h1>
 <p style="margin: 24px 0 0; font-size: 20px; color: #5B6472; max-width: 30em">דרכים, צמתים ומסילות, ודוחות תנועה לכל שלבי התכנון.</p>
