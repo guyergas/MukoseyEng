@@ -68,3 +68,38 @@
   }, { threshold: 0.12 });
   secs.forEach(function (s) { s.classList.add('mk-reveal'); revObs.observe(s); });
 })();
+
+// 5. סליידר לקוחות: 4 בכל פעם (2 בטלפון), דפדוף בחיצים ואוטומטי
+(function () {
+  var first = document.querySelector('img[src*="clients/"]');
+  if (!first) return;
+  var grid = first.parentElement.parentElement;
+  var tiles = [].slice.call(grid.children);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wrap = document.createElement('div'); wrap.className = 'mk-slider';
+  var view = document.createElement('div'); view.className = 'mk-view';
+  var track = document.createElement('div'); track.className = 'mk-track';
+  tiles.concat(tiles.map(function (t) { var c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }))
+    .forEach(function (t) { var s = document.createElement('div'); s.className = 'mk-slide'; s.appendChild(t); track.appendChild(s); });
+  view.appendChild(track);
+  var prev = document.createElement('button'), next = document.createElement('button');
+  prev.className = next.className = 'mk-arrow'; prev.setAttribute('aria-label', 'הקודם'); next.setAttribute('aria-label', 'הבא');
+  prev.innerHTML = '&#8250;'; next.innerHTML = '&#8249;';
+  wrap.appendChild(prev); wrap.appendChild(view); wrap.appendChild(next);
+  grid.replaceWith(wrap);
+  var n = tiles.length, i = 0;
+  var per = function () { return window.innerWidth < 700 ? 2 : 4; };
+  var go = function (d, instant) {
+    i += d;
+    if (i < 0) { i = n; go(0, true); i = n - 1; }
+    track.style.transition = instant || reduce ? 'none' : 'transform .6s ease';
+    track.style.transform = 'translateX(' + (-i * 100 / per()) + '%)';
+    if (i >= n) setTimeout(function () { i = 0; go(0, true); }, 620);
+  };
+  next.onclick = function () { go(1); }; prev.onclick = function () { go(-1); };
+  window.addEventListener('resize', function () { go(0, true); });
+  var timer = null, start = function () { if (!reduce) timer = setInterval(function () { go(1); }, 3000); };
+  wrap.addEventListener('mouseenter', function () { clearInterval(timer); });
+  wrap.addEventListener('mouseleave', start);
+  start(); go(0, true);
+})();
