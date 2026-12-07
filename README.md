@@ -20,3 +20,7 @@
 | `accessibility.html`, `privacy.html` | הצהרת נגישות ומדיניות פרטיות |
 | `assets/css/style.css` | עיצוב |
 | `assets/img/` | לוגו, סמל, תמונות |
+
+## עדכון דפים
+
+הדפים נוצרים מ-`tools/gen.py`: עורכים שם ומריצים `python3 tools/gen.py .` משורש הריפו.
