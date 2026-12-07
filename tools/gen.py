@@ -2,7 +2,7 @@ import sys, pathlib
 OUT = pathlib.Path(sys.argv[1])
 
 NAV = [("index.html","בית"),("about.html","אודות וצוות"),("services.html","שירותים"),
-       ("projects.html","פרויקטים"),("clients.html","לקוחות")]
+       ("projects.html","פרויקטים")]
 
 ICONS = {
  "road":'<svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 44 22 4M32 44 26 4"/><path d="M24 40v-4M24 30v-4M24 20v-4M24 10V8"/></svg>',
@@ -70,7 +70,7 @@ FOOT = '''</main>
 </div>
 <div>
 <h3>באתר</h3>
-<ul><li><a href="about.html">אודות וצוות</a></li><li><a href="services.html">שירותים</a></li><li><a href="projects.html">פרויקטים</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="contact.html">צרו קשר</a></li></ul>
+<ul><li><a href="about.html">מי אנחנו</a></li><li><a href="services.html">שירותים</a></li><li><a href="projects.html">פרויקטים</a></li><li><a href="contact.html">צרו קשר</a></li></ul>
 </div>
 <div>
 <h3>יצירת קשר</h3>
@@ -257,6 +257,6 @@ page_top("מדיניות פרטיות", "טיוטה. תושלם לפני העל�
 ''')
 
 for fn, (title, desc, body) in pages.items():
-    if fn in ("index.html", "about.html", "projects.html"): continue  # הדף הראשי נבנה ב-build2/unify.py
+    if fn in ("index.html", "about.html", "projects.html", "clients.html"): continue  # הדף הראשי נבנה ב-build2/unify.py
     (OUT / fn).write_text(head(title, desc) + header(fn) + body + FOOT, encoding="utf-8")
 print("ok", len(pages))
