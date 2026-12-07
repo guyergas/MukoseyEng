@@ -258,6 +258,6 @@ page_top("מדיניות פרטיות", "טיוטה. תושלם לפני העל�
 ''')
 
 for fn, (title, desc, body) in pages.items():
-    if fn == "index.html": continue  # הדף הראשי נבנה ב-build2/unify.py
+    if fn in ("index.html", "about.html", "projects.html"): continue  # הדף הראשי נבנה ב-build2/unify.py
     (OUT / fn).write_text(head(title, desc) + header(fn) + body + FOOT, encoding="utf-8")
 print("ok", len(pages))

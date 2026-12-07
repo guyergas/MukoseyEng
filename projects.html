@@ -1,86 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>פרויקטים | מוקוסאי הנדסה</title>
-<meta name="description" content="פרויקטים נבחרים של מוקוסאי הנדסה.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="assets/img/favicon.png">
+<script>try{if(localStorage.getItem('mk-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--bg:#FFFFFF;--ph:#DDE3EC;--ph2:#C9D3E1;--band:#EEF1F6;--foot:#1C2B47;--cta:#2D4470;--ink:#1C2B47;--text:#1F2329;--link:#2D4470;--muted:#5B6472;--line:#E1E6EE;--line2:#C9D3E1;--tint:rgba(28,43,71,.25);--btn:#FFFFFF;--shadow:rgba(28,43,71,.12)}
+[data-theme=dark]{--bg:#16233B;--ph:#22345A;--ph2:#22345A;--band:#1C2B47;--foot:#0F1A2E;--cta:#22345A;--ink:#FFFFFF;--text:#E6EBF2;--link:#9FB6E0;--muted:#A9B6CB;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--tint:rgba(15,26,46,.55);--btn:#22345A;--shadow:rgba(0,0,0,.4)}
+html,body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+.mk-d{display:none}[data-theme=dark] .mk-d{display:inline}[data-theme=dark] .mk-l{display:none}
+[data-theme=dark] img.mk-hero-img.mk-d{display:block}
+.mk-theme{background:none;border:1px solid var(--line2);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
+.mk-theme:hover{border-color:#F2B33D;color:#F2B33D}
+.mk-sun{display:none}[data-theme=dark] .mk-sun{display:block}[data-theme=dark] .mk-moon{display:none}
+.mk-arrow{background:var(--btn)!important;border-color:var(--line2)!important;color:var(--ink)!important}
+.mk-arrow:hover{background:#F2B33D!important;border-color:#F2B33D!important;color:#1C2B47!important}
+.mk-dots i{background:var(--line2)!important}.mk-dots i.on{background:#F2B33D!important}
+.mk-scrolled{box-shadow:0 6px 24px var(--shadow)!important}
+.mk-slide>div{background:#FFFFFF!important}
+[data-theme=dark] section{transition:background .3s}
+@media (max-width:900px){section[style*="height: 640px"]{background:linear-gradient(var(--ph2) 0 280px,var(--bg) 280px)!important}}
+footer a[href$=".html"]{color:inherit;text-decoration:none}footer a[href$=".html"]:hover{color:#F2B33D}@media (max-width:700px){.mk-slider{gap:0}.mk-arrow{display:none!important}.mk-page{padding:0 2px}.mk-slide{padding:0 4px}.mk-slide>div{height:64px!important;padding:8px 10px!important}}:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:700px){.mk-career li{grid-template-columns:1fr!important;gap:4px!important}}
+</style>
 </head>
-<body>
-<a class="skip" href="#main">דילוג לתוכן</a>
-<div class="proto-bar">אב-טיפוס. תוכן עם תווית "טיוטה" ממתין למילוי ולאישור.</div>
-<header class="site-header">
-<div class="wrap">
-<a class="brand" href="index.html" aria-label="מוקוסאי הנדסה, לדף הבית">
-<img class="mark" src="assets/img/mark.png" alt="" width="512" height="281">
-<img class="word" src="assets/img/wordmark.png" alt="מוקוסאי הנדסה" width="897" height="100">
-</a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="nav">תפריט</button>
-<nav class="nav" id="nav" aria-label="ניווט ראשי"><a href="about.html">אודות וצוות</a><a href="services.html">שירותים</a><a href="projects.html" aria-current="page">פרויקטים</a><a href="clients.html">לקוחות</a><a class="pill" href="contact.html">צרו קשר</a></nav>
+<body style="margin: 0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2D4470}a:hover{color:#1C2B47}
+</style>
+<style>
+.mk-header{position:sticky;top:0;z-index:50;transition:box-shadow .3s}
+.mk-header>div{transition:padding .3s}
+.mk-scrolled{box-shadow:0 6px 24px rgba(28,43,71,.12)}
+.mk-scrolled>div{padding-top:12px!important;padding-bottom:12px!important}
+.mk-flow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.mk-flow+*,.mk-flow~div{z-index:2}
+section[style*="height: 640px"]>div,section[style*="height: 700px"]>div{z-index:2}
+@keyframes mkdash{to{stroke-dashoffset:-420}}
+.mk-dash{animation:mkdash 6s linear infinite}
+[style*="border-radius: 22px; padding: 28px"]{transition:transform .25s,box-shadow .25s,border-color .25s}
+[style*="border-radius: 22px; padding: 28px"]:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(28,43,71,.12);border-color:#F2B33D!important}
+[style*="border-radius: 22px; padding: 28px"] svg{transition:transform .35s}
+[style*="border-radius: 22px; padding: 28px"]:hover svg{transform:scale(1.12) rotate(-4deg)}
+[style*="aspect-ratio: 4 / "] img{transition:transform .6s}
+div:hover>[style*="aspect-ratio: 4 / "] img{transform:scale(1.06)}
+img[src*="clients/"]{transition:transform .3s}
+img[src*="clients/"]:hover{transform:scale(1.05)}
+.mk-slider{display:flex;align-items:center;gap:12px;margin-top:32px}.mk-view{overflow:hidden;flex:1}.mk-track{display:flex}.mk-slide{flex:0 0 25%;padding:0 8px;box-sizing:border-box;direction:rtl}.mk-arrow{direction:ltr;unicode-bidi:isolate;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C9D3E1;background:#fff;color:#1C2B47;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}.mk-arrow:hover{background:#F2B33D;border-color:#F2B33D}@media (max-width:700px){.mk-slide{flex-basis:50%}}
+.mk-pouter{margin-top:40px}.mk-pslider{margin-top:0}.mk-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start;padding:0 4px;box-sizing:border-box}.mk-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}.mk-dots i{width:8px;height:8px;border-radius:50%;background:#C9D3E1;cursor:pointer;transition:background .3s,transform .3s}.mk-dots i.on{background:#F2B33D;transform:scale(1.4)}@media (max-width:700px){.mk-page{grid-template-columns:1fr}}
+.mk-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.mk-reveal.mk-in{opacity:1;transform:none}
+a[style*="padding: 16px"],a[style*="padding: 15px"],a[style*="padding: 18px"]{transition:transform .2s,box-shadow .2s}
+a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="padding: 18px"]:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(28,43,71,.2)}
+@media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
+<script src="assets/js/motion.js?v=1796638353" defer></script><style>
+@media (max-width:900px){
+ [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ [style*="repeat(3"]{grid-template-columns:1fr!important}
+ [style*="repeat(12"]{grid-template-columns:1fr!important}
+ [style*="repeat(12"]>*{grid-column:auto!important}
+ h1{font-size:46px!important}
+ section[style*="height: 640px"],section[style*="height: 700px"]{height:auto!important;min-height:520px}
+ section[style*="height: 640px"] .mk-flow,section[style*="height: 640px"] .mk-hero-img{height:280px!important;bottom:auto}
+ section[style*="height: 640px"]{min-height:0!important;background:linear-gradient(#C9D3E1 0 280px,#fff 280px)!important;padding-top:280px}
+ section[style*="height: 640px"]>div[style*="absolute; bottom"]{position:static!important;width:100%!important;padding:32px 24px!important}
+ header nav{gap:18px!important;font-size:15px!important}
+ section[style*="height: 700px"]>div[style*="relative"]{padding:140px 24px 60px!important}
+ [style*="padding: 96px 48px"],[style*="padding: 72px 48px"],[style*="padding: 80px 48px"],[style*="padding: 22px 48px"]{padding-left:24px!important;padding-right:24px!important}
+}
+@media (max-width:560px){[style*="repeat(6"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+<div dir="rtl" style="font-family: Heebo, Arial, sans-serif; color: var(--text); background: var(--bg); font-size: 17px; line-height: 1.65; font-weight: 300">
+<header style="background: var(--bg); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="./" style="display: flex; align-items: center; gap: 14px; text-decoration: none"><img class="mk-l" src="assets/img/mark.svg" alt="" style="height: 40px"><img class="mk-d" src="assets/img/mark-white.svg" alt="" style="height: 40px"><img class="mk-l" src="assets/img/wordmark.png" alt="מוקוסאי הנדסה" style="height: 19px"><img class="mk-d" src="assets/img/wordmark-white.png" alt="מוקוסאי הנדסה" style="height: 19px"></a>
+<nav style="display: flex; gap: 32px; align-items: center; font-size: 16px; flex-wrap: wrap">
+<a href="about.html" style="color: var(--text); text-decoration: none; font-weight: 400">אודות</a><a href="index.html#services" style="color: var(--text); text-decoration: none; font-weight: 400">תחומים</a><a href="projects.html" style="color: var(--text); text-decoration: none; font-weight: 400">פרויקטים</a><a href="index.html#clients" style="color: var(--text); text-decoration: none; font-weight: 400">לקוחות</a><button class="mk-theme" type="button" aria-label="מצב כהה" title="מצב כהה / בהיר"><svg class="mk-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="mk-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+</nav>
 </div>
-</header>
-<main id="main">
-<section class="page-top"><svg class="mono " viewBox="0 0 1440 820" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-<path class="hair" d="M40 840 L300 -20"/>
-<polygon class="wedge" points="297,-20 305,-20 492,840 440,840"/>
-<path class="lane" d="M352 -20 L540 840"/>
-<path class="hair d2" d="M400 840 L580 -20"/>
-<path class="hair d3" d="M620 -20 L620 840"/>
-</svg><div class="wrap"><h1>פרויקטים</h1><p class="lead">מבחר עבודות, ולכל אחת המזמין, שלב התכנון ונתון מרכזי.</p></div></section>
-<section class="projects" style="padding-top:40px"><div class="wrap"><article class="proj"><div class="img ph-box">תמונת פרויקט</div><div>
-<h3>פרויקט 1<span class="draft">טיוטה</span></h3>
-<p class="meta">מזמין | מיקום | שלב תכנון | שנה</p>
-<p>מה עשינו ונתון בולט אחד, לפי השאלון.</p></div></article><article class="proj"><div class="img ph-box">תמונת פרויקט</div><div>
-<h3>פרויקט 2<span class="draft">טיוטה</span></h3>
-<p class="meta">מזמין | מיקום | שלב תכנון | שנה</p>
-<p>מה עשינו ונתון בולט אחד, לפי השאלון.</p></div></article><article class="proj"><div class="img ph-box">תמונת פרויקט</div><div>
-<h3>פרויקט 3<span class="draft">טיוטה</span></h3>
-<p class="meta">מזמין | מיקום | שלב תכנון | שנה</p>
-<p>מה עשינו ונתון בולט אחד, לפי השאלון.</p></div></article><article class="proj"><div class="img ph-box">תמונת פרויקט</div><div>
-<h3>פרויקט 4<span class="draft">טיוטה</span></h3>
-<p class="meta">מזמין | מיקום | שלב תכנון | שנה</p>
-<p>מה עשינו ונתון בולט אחד, לפי השאלון.</p></div></article></div></section>
-<section class="cta"><svg class="mono " viewBox="0 0 1440 820" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-<path class="hair" d="M40 840 L300 -20"/>
-<polygon class="wedge" points="297,-20 305,-20 492,840 440,840"/>
-<path class="lane" d="M352 -20 L540 840"/>
-<path class="hair d2" d="M400 840 L580 -20"/>
-<path class="hair d3" d="M620 -20 L620 840"/>
-</svg><div class="wrap">
-<h2>יש לכם פרויקט בתכנון? נשמח לשמוע עליו.</h2>
-<a class="btn btn-amber" href="contact.html">צרו קשר</a>
-</div></section>
-</main>
-<footer class="site-footer">
-<div class="wrap">
-<div>
-<img class="logo-f" src="assets/img/logo-white.png" alt="מוקוסאי הנדסה" width="897" height="514">
-<p>תכנון תנועה, דרכים ומסילות.</p>
+</header><section style="max-width: 1280px; margin: 0 auto; padding: 32px 48px 96px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 44px; line-height: 1.1; color: var(--ink); font-weight: 800">הפרויקטים שלנו</h1></div>
+<div class="mk-all" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px"><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted); padding: 0; position: relative; overflow: hidden"><img src="assets/img/projects/beit-dagan.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) brightness(.9); transform: scale(1.2)"><img src="assets/img/projects/beit-dagan.jpg" alt="שכונת האתרוג, בית דגן" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"><span style="position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: #FFFFFF; background: rgba(28,43,71,.6); padding: 2px 8px; border-radius: 999px">הדמיה להמחשה</span></div><div style="font-size: 14px; color: var(--muted)">משרד הבינוי והשיכון | תכנון מוקדם ומפורט</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">שכונת האתרוג, בית דגן</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">תנועה, דרכים, תאום תשתיות וניקוז ל-2,200 יח״ד</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted); padding: 0; position: relative; overflow: hidden"><img src="assets/img/projects/zen-charging.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) brightness(.9); transform: scale(1.2)"><img src="assets/img/projects/zen-charging.jpg" alt="19 מתחמי טעינה חשמלית" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"><span style="position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: #FFFFFF; background: rgba(28,43,71,.6); padding: 2px 8px; border-radius: 999px">הדמיה: ZEN ENERGY</span></div><div style="font-size: 14px; color: var(--muted)">זן אנרג׳י | תכנון מוקדם ומפורט</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">19 מתחמי טעינה חשמלית</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">פריסה ארצית בזכויות הדרך של נתיבי ישראל</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted); padding: 0; position: relative; overflow: hidden"><img src="assets/img/projects/interchange-57-2.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) brightness(.9); transform: scale(1.2)"><img src="assets/img/projects/interchange-57-2.jpg" alt="מחלף 57/2, נתניה" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"><span style="position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: #FFFFFF; background: rgba(28,43,71,.6); padding: 2px 8px; border-radius: 999px">תרשים התכנון</span></div><div style="font-size: 14px; color: var(--muted)">נתיבי ישראל | תכנון תנועה ראשוני</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">מחלף 57/2, נתניה</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">דרך 57 ודרך 2: מחלפי נתניה, איינשטיין ובית יצחק</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted)">צילום פרויקט</div><div style="font-size: 14px; color: var(--muted)">נתיבי ישראל | תכנון תנועה ראשוני</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">מפגש דרכים 90 ו-1</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">תכנון תנועה למפגש כביש 90 וכביש 1</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted)">צילום פרויקט</div><div style="font-size: 14px; color: var(--muted)">נתיבי ישראל | תכנון תנועה ראשוני</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">דרך 505</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">כבישי הגישה לאלקנה ואורנית, כ-7 ק״מ</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted); padding: 0; position: relative; overflow: hidden"><img src="assets/img/projects/road-60.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) brightness(.9); transform: scale(1.2)"><img src="assets/img/projects/road-60.jpg" alt="כביש 60 מקטע ב, עופרה – שער בנימין" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block"><span style="position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: #FFFFFF; background: rgba(28,43,71,.6); padding: 2px 8px; border-radius: 999px">צילום להמחשה</span></div><div style="font-size: 14px; color: var(--muted)">י.ד בראזני | תכנון מפורט לביצוע</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">כביש 60 מקטע ב, עופרה – שער בנימין</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">גיאומטריה, תאום תשתיות והסדרי תנועה זמניים</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted)">צילום פרויקט</div><div style="font-size: 14px; color: var(--muted)">נתיבי ישראל | תכנון מוקדם ומפורט</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">נת״צ ברחוב בן גוריון, אשקלון</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">תכנון תנועה לנתיב תחבורה ציבורית</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted)">צילום פרויקט</div><div style="font-size: 14px; color: var(--muted)">נתיבי ישראל | תכנון מוקדם ומפורט</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">מעגל תנועה בכביש 4311</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">מעגל תנועה ודרך הגישה למתקן השפד״ן</div></div><div style="display: flex; flex-direction: column; gap: 14px"><div style="aspect-ratio: 4 / 3; background: var(--ph); display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box; font-size: 13px; color: var(--muted)">צילום פרויקט</div><div style="font-size: 14px; color: var(--muted)">יפה נוף | תכנון מוקדם ומפורט</div><div style="font-size: 22px; font-weight: 700; color: var(--ink); margin-top: -8px">חניונים והתחדשות עירונית, חיפה</div><div style="color: var(--muted); font-size: 16px; margin-top: -8px">מתכנן מוביל, תנועה, גיאומטריה, תאום תשתיות וניקוז</div></div></div>
+</section><section id="contact" style="background: var(--cta)"><div style="max-width: 1280px; margin: 0 auto; padding: 72px 48px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 44px; color: #FFFFFF; font-weight: 800">יש לכם פרויקט? <span style="font-weight: 300">בואו נדבר.</span></h2>
+<a href="#contact" style="background: #F2B33D; color: #1C2B47; text-decoration: none; padding: 16px 38px; font-weight: 700">צרו קשר</a></div></section>
+<footer style="background: var(--foot); color: #C9D1DE; font-size: 15px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 48px 28px; display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap">
+<div><img src="assets/img/mark-white.svg" alt="" style="height: 44px"><img src="assets/img/wordmark-white.png" alt="מוקוסאי הנדסה" style="height: 18px; margin-top: 12px; display: block"></div>
+<div style="display: flex; gap: 48px; flex-wrap: wrap"><div>טלפון [יעודכן]<br>מייל [יעודכן]<br>מחוז חיפה</div><div><a href="accessibility.html">הצהרת נגישות</a><br><a href="privacy.html">מדיניות פרטיות</a></div></div>
 </div>
-<div>
-<h3>באתר</h3>
-<ul><li><a href="about.html">אודות וצוות</a></li><li><a href="services.html">שירותים</a></li><li><a href="projects.html">פרויקטים</a></li><li><a href="clients.html">לקוחות</a></li><li><a href="contact.html">צרו קשר</a></li></ul>
-</div>
-<div>
-<h3>יצירת קשר</h3>
-<ul><li>מחוז חיפה <span class="draft">טיוטה</span></li><li>טלפון יעודכן <span class="draft">טיוטה</span></li><li>מייל יעודכן <span class="draft">טיוטה</span></li></ul>
-</div>
-</div>
-<div class="footer-bottom"><div class="wrap">
-<span>© מוקוסאי הנדסה בע"מ</span>
-<span><a href="accessibility.html">הצהרת נגישות</a> | <a href="privacy.html">מדיניות פרטיות</a></span>
-</div></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 48px 28px; font-size: 13px; opacity: .75">© מוקוסאי הנדסה בע"מ</div>
 </footer>
-<script>
-const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');
-t.addEventListener('click',()=>{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
-</script>
+</div>
 </body>
 </html>
