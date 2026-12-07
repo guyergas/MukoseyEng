@@ -123,8 +123,8 @@ def projects(k):
 
 CAREER = '''<ul class="career">
 <li><span class="when">2022 עד היום</span><span>מנהל כללי, מוקוסאי הנדסה</span></li>
-<li><span class="when">2017–2021</span><span>מנהל מחלקת תכנון הנדסי, אגף תשתיות מסילתיות, נתיבי ישראל</span></li>
-<li><span class="when">2011–2017</span><span>ראש צוות, גרונר ד.א.ל מהנדסים</span></li>
+<li><span class="when">2017–2021</span><span>סגן מנהל אגף הנדסה, ואז מנהל אגף תכנון הנדסי בחטיבת תשתיות רכבת, נתיבי ישראל</span></li>
+<li><span class="when">2011–2017</span><span>מתכנן מוביל, גרונר ד.א.ל מהנדסים</span></li>
 <li><span class="when">2007–2012</span><span>תואר שני בהנדסה אזרחית, האוניברסיטה הטכנית בקושיצה</span></li>
 </ul>'''
 
@@ -170,7 +170,7 @@ pages["about.html"] = ("אודות וצוות | מוקוסאי הנדסה", "מ�
 page_top("אודות וצוות", "משרד תכנון תחבורה בניהול מהנדס שעבד גם בצד המזמין.") +
 f'''<section class="content"><div class="wrap prose">
 <span class="strokes"></span>
-<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2021 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות, ופועל ממחוז חיפה.</p>
+<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2022 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות, ופועל ממחוז חיפה.</p>
 <p class="note">כאן יבואו סיפור ההקמה, מספר העובדים ותחומי העבודה, לפי השאלון.</p>
 </div></section>
 {danny(full=True)}
@@ -258,5 +258,6 @@ page_top("מדיניות פרטיות", "טיוטה. תושלם לפני העל�
 ''')
 
 for fn, (title, desc, body) in pages.items():
+    if fn == "index.html": continue  # הדף הראשי נבנה ב-build2/unify.py
     (OUT / fn).write_text(head(title, desc) + header(fn) + body + FOOT, encoding="utf-8")
 print("ok", len(pages))

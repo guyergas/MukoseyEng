@@ -107,6 +107,10 @@
     track.style.transform = 'translateX(' + x + 'px)';
     requestAnimationFrame(tick);
   };
+  var tx = null;
+  view.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; hover = true; }, { passive: true });
+  view.addEventListener('touchmove', function (e) { if (tx === null) return; var nx = e.touches[0].clientX; x += nx - tx; tx = nx; }, { passive: true });
+  view.addEventListener('touchend', function () { tx = null; hover = false; });
   if (reduce) { next.onclick = function () { x += slideW(); track.style.transform = 'translateX(' + x + 'px)'; }; }
   requestAnimationFrame(tick);
 })();
@@ -148,6 +152,10 @@
   var go = function (d) { i = (i + d + pages.length) % pages.length; layout(); };
   prev.onclick = function () { go(-1); }; next.onclick = function () { go(1); };
   window.addEventListener('resize', build);
+  var sx = null;
+  view.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx > 0 ? 1 : -1); });
+
   build();
   var timer = null, start = function () { if (!reduce) timer = setInterval(function () { go(1); }, 5000); };
   outer.addEventListener('mouseenter', function () { clearInterval(timer); });
