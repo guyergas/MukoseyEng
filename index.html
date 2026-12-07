@@ -11,7 +11,7 @@
 [data-theme=dark]{--bg:#16233B;--ph:#22345A;--ph2:#22345A;--band:#1C2B47;--foot:#0F1A2E;--cta:#22345A;--ink:#FFFFFF;--text:#E6EBF2;--link:#9FB6E0;--muted:#A9B6CB;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--tint:rgba(15,26,46,.55);--btn:#22345A;--shadow:rgba(0,0,0,.4)}
 html,body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .mk-d{display:none}[data-theme=dark] .mk-d{display:inline}[data-theme=dark] .mk-l{display:none}
-[data-theme=dark] img.mk-hero-img.mk-d{display:block}
+[data-theme=dark] img.mk-hero-img.mk-d{display:block}div.mk-l{display:block}[data-theme=dark] div.mk-l{display:none}
 .mk-theme{background:none;border:1px solid var(--line2);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
 .mk-theme:hover{border-color:#F2B33D;color:#F2B33D}
 .mk-sun{display:none}[data-theme=dark] .mk-sun{display:block}[data-theme=dark] .mk-moon{display:none}
@@ -63,7 +63,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 @media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
-<script src="assets/js/motion.js?v=1796639373" defer></script><style>
+<script src="assets/js/motion.js?v=1796639461" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}
@@ -90,7 +90,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 </div>
 </header>
 <section style="position: relative; height: 640px; background: var(--ph2)">
-<img class="mk-hero-img mk-l" src="https://images.unsplash.com/photo-1691635187966-3795fd20fb77?fm=jpg&amp;q=70&amp;w=2000&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0"><img class="mk-hero-img mk-d" src="https://images.unsplash.com/photo-1647962924881-88c4029bbb9d?fm=jpg&amp;q=70&amp;w=2000&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0"><div class="mk-hero-img" style="position: absolute; inset: 0; background:var(--tint); z-index: 0"></div><div style="position: absolute; top: 24px; left: 48px; font-size: 12px; color: #FFFFFF; z-index: 2">תמונת דוגמה (Unsplash)</div>
+<img class="mk-hero-img mk-l" src="https://images.unsplash.com/photo-1691635187966-3795fd20fb77?fm=jpg&amp;q=70&amp;w=2000&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0"><img class="mk-hero-img mk-d" src="https://images.unsplash.com/photo-1647962924881-88c4029bbb9d?fm=jpg&amp;q=70&amp;w=2000&amp;auto=format&amp;fit=crop" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0"><div class="mk-hero-img" style="position: absolute; inset: 0; background:var(--tint); z-index: 0"></div><div class="mk-l" style="position: absolute; top: 24px; left: 48px; font-size: 12px; color: #FFFFFF; z-index: 2">תמונת דוגמה (Unsplash)</div>
 <div style="position: absolute; bottom: -1px; right: 0; width: 58%; background: var(--bg); padding: 56px 48px 48px 64px; box-sizing: border-box">
 <h1 style="margin: 0; font-size: 72px; line-height: 1; letter-spacing: -0.02em; color: var(--ink); font-weight: 800">תכנון תחבורה <span style="font-weight: 300">שמבין את המזמין</span></h1>
 <p style="margin: 24px 0 0; font-size: 20px; color: var(--muted); max-width: 30em">דרכים, צמתים ומסילות, ודוחות תנועה לכל שלבי התכנון.</p>

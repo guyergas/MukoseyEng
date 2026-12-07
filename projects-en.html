@@ -11,7 +11,7 @@
 [data-theme=dark]{--bg:#16233B;--ph:#22345A;--ph2:#22345A;--band:#1C2B47;--foot:#0F1A2E;--cta:#22345A;--ink:#FFFFFF;--text:#E6EBF2;--link:#9FB6E0;--muted:#A9B6CB;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);--tint:rgba(15,26,46,.55);--btn:#22345A;--shadow:rgba(0,0,0,.4)}
 html,body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
 .mk-d{display:none}[data-theme=dark] .mk-d{display:inline}[data-theme=dark] .mk-l{display:none}
-[data-theme=dark] img.mk-hero-img.mk-d{display:block}
+[data-theme=dark] img.mk-hero-img.mk-d{display:block}div.mk-l{display:block}[data-theme=dark] div.mk-l{display:none}
 .mk-theme{background:none;border:1px solid var(--line2);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
 .mk-theme:hover{border-color:#F2B33D;color:#F2B33D}
 .mk-sun{display:none}[data-theme=dark] .mk-sun{display:block}[data-theme=dark] .mk-moon{display:none}
@@ -63,7 +63,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 @media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
-<script src="assets/js/motion.js?v=1796639373" defer></script><style>
+<script src="assets/js/motion.js?v=1796639461" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}
