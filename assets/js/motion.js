@@ -15,6 +15,7 @@
   if (hero) {
     var dark = /height: 700px/.test(hero.getAttribute('style'));
     var lane = dark ? 'rgba(255,255,255,.35)' : 'rgba(45,68,112,.35)';
+    var k = window.innerWidth < 900 ? 2.4 : 1;
     var car = '#F2B33D', car2 = dark ? '#FFFFFF' : '#2D4470';
     var paths = [
       'M-100 520 C 300 460, 520 300, 1600 120',
@@ -24,12 +25,12 @@
     ];
     var svg = '<svg class="mk-flow" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
     paths.forEach(function (d, i) {
-      svg += '<path id="mkp' + i + '" d="' + d + '" fill="none" stroke="' + lane + '" stroke-width="' + (i === 1 ? 2.5 : 1.2) + '"' + (i === 1 ? ' stroke-dasharray="24 18" class="mk-dash"' : '') + '/>';
+      svg += '<path id="mkp' + i + '" d="' + d + '" fill="none" stroke="' + lane + '" stroke-width="' + (i === 1 ? 2.5 : 1.2) * k + '"' + (i === 1 ? ' stroke-dasharray="24 18" class="mk-dash"' : '') + '/>';
     });
     if (!reduce) {
       var cars = [[0, 9, 0, car], [0, 9, 3.5, car2], [2, 11, 1, car2], [2, 11, 6, car], [3, 13, 2, car], [3, 13, 8, car2], [1, 10, 5, car]];
       cars.forEach(function (c) {
-        svg += '<circle r="5" fill="' + c[3] + '"><animateMotion dur="' + c[1] + 's" begin="' + c[2] + 's" repeatCount="indefinite"><mpath href="#mkp' + c[0] + '"/></animateMotion></circle>';
+        svg += '<circle r="' + 5 * k + '" fill="' + c[3] + '"><animateMotion dur="' + c[1] + 's" begin="' + c[2] + 's" repeatCount="indefinite"><mpath href="#mkp' + c[0] + '"/></animateMotion></circle>';
       });
     }
     svg += '</svg>';
