@@ -74,7 +74,7 @@ FOOT = '''</main>
 </div>
 <div>
 <h3>יצירת קשר</h3>
-<ul><li>מחוז חיפה <span class="draft">טיוטה</span></li><li>טלפון יעודכן <span class="draft">טיוטה</span></li><li>מייל יעודכן <span class="draft">טיוטה</span></li></ul>
+<ul><li>טלפון יעודכן <span class="draft">טיוטה</span></li><li>מייל יעודכן <span class="draft">טיוטה</span></li></ul>
 </div>
 </div>
 <div class="footer-bottom"><div class="wrap">
@@ -170,7 +170,7 @@ pages["about.html"] = ("אודות וצוות | מוקוסאי הנדסה", "מ�
 page_top("אודות וצוות", "משרד תכנון תחבורה בניהול מהנדס שעבד גם בצד המזמין.") +
 f'''<section class="content"><div class="wrap prose">
 <span class="strokes"></span>
-<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2022 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות, ופועל ממחוז חיפה.</p>
+<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2022 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות.</p>
 <p class="note">כאן יבואו סיפור ההקמה, מספר העובדים ותחומי העבודה, לפי השאלון.</p>
 </div></section>
 {danny(full=True)}
@@ -226,7 +226,6 @@ page_top("צרו קשר", "ספרו לנו על הפרויקט, ונחזור א�
 <ul class="facts">
 <li><span>טלפון</span>יעודכן<span class="draft">טיוטה</span></li>
 <li><span>מייל</span>יעודכן<span class="draft">טיוטה</span></li>
-<li><span>אזור</span>מחוז חיפה<span class="draft">טיוטה</span></li>
 <li><span>לינקדאין</span><a href="https://www.linkedin.com/in/danny-mukosey-88a9105b">דני מוקוסאי</a></li>
 </ul>
 </div></section>
