@@ -25,7 +25,9 @@ html,body{background:var(--bg);color:var(--text);transition:background .3s,color
 footer a[href$=".html"]{color:inherit;text-decoration:none}footer a[href$=".html"]:hover{color:#F2B33D}@media (max-width:700px){.mk-slider{gap:0}.mk-arrow{display:none!important}.mk-page{padding:0 2px}.mk-slide{padding:0 4px}.mk-slide>div{height:64px!important;padding:8px 10px!important}}:focus-visible{outline:2px solid #F2B33D;outline-offset:3px}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:700px){.mk-career li{grid-template-columns:1fr!important;gap:4px!important}}
+.mk-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}.mk-lang:hover{border-color:#F2B33D;color:#F2B33D}header nav,header [style*="gap"]{align-items:center}@media (max-width:700px){header [style*="gap"]{gap:12px!important;font-size:14px}.mk-theme,.mk-lang{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}}
 </style>
+<link rel="alternate" hreflang="en" href="index-en.html"><link rel="alternate" hreflang="he" href="index.html">
 </head>
 <body style="margin: 0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +54,7 @@ section[style*="height: 640px"]>div,section[style*="height: 700px"]>div{z-index:
 div:hover>[style*="aspect-ratio: 4 / "] img{transform:scale(1.06)}
 img[src*="clients/"]{transition:transform .3s}
 img[src*="clients/"]:hover{transform:scale(1.05)}
-.mk-slider{display:flex;align-items:center;gap:12px;margin-top:32px}.mk-view{overflow:hidden;flex:1}.mk-track{display:flex}.mk-slide{flex:0 0 25%;padding:0 8px;box-sizing:border-box;direction:rtl}.mk-arrow{direction:ltr;unicode-bidi:isolate;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C9D3E1;background:#fff;color:#1C2B47;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}.mk-arrow:hover{background:#F2B33D;border-color:#F2B33D}@media (max-width:700px){.mk-slide{flex-basis:50%}}
+.mk-slider{display:flex;align-items:center;gap:12px;margin-top:32px}.mk-view{overflow:hidden;flex:1}.mk-track{display:flex}.mk-slide{flex:0 0 25%;padding:0 8px;box-sizing:border-box}.mk-arrow{direction:ltr;unicode-bidi:isolate;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #C9D3E1;background:#fff;color:#1C2B47;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}.mk-arrow:hover{background:#F2B33D;border-color:#F2B33D}@media (max-width:700px){.mk-slide{flex-basis:50%}}
 .mk-pouter{margin-top:40px}.mk-pslider{margin-top:0}.mk-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start;padding:0 4px;box-sizing:border-box}.mk-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}.mk-dots i{width:8px;height:8px;border-radius:50%;background:#C9D3E1;cursor:pointer;transition:background .3s,transform .3s}.mk-dots i.on{background:#F2B33D;transform:scale(1.4)}@media (max-width:700px){.mk-page{grid-template-columns:1fr}}
 .mk-reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .mk-reveal.mk-in{opacity:1;transform:none}
@@ -61,7 +63,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 @media (prefers-reduced-motion:reduce){.mk-dash{animation:none}.mk-reveal{opacity:1;transform:none}*{transition:none!important}}
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
-<script src="assets/js/motion.js?v=1796638353" defer></script><style>
+<script src="assets/js/motion.js?v=1796638633" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}
@@ -83,7 +85,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
 <a href="./" style="display: flex; align-items: center; gap: 14px; text-decoration: none"><img class="mk-l" src="assets/img/mark.svg" alt="" style="height: 40px"><img class="mk-d" src="assets/img/mark-white.svg" alt="" style="height: 40px"><img class="mk-l" src="assets/img/wordmark.png" alt="מוקוסאי הנדסה" style="height: 19px"><img class="mk-d" src="assets/img/wordmark-white.png" alt="מוקוסאי הנדסה" style="height: 19px"></a>
 <nav style="display: flex; gap: 32px; align-items: center; font-size: 16px; flex-wrap: wrap">
-<a href="about.html" style="color: var(--text); text-decoration: none; font-weight: 400">אודות</a><a href="#services" style="color: var(--text); text-decoration: none; font-weight: 400">תחומים</a><a href="projects.html" style="color: var(--text); text-decoration: none; font-weight: 400">פרויקטים</a><a href="#clients" style="color: var(--text); text-decoration: none; font-weight: 400">לקוחות</a><button class="mk-theme" type="button" aria-label="מצב כהה" title="מצב כהה / בהיר"><svg class="mk-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="mk-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<a href="about.html" style="color: var(--text); text-decoration: none; font-weight: 400">אודות</a><a href="#services" style="color: var(--text); text-decoration: none; font-weight: 400">תחומים</a><a href="projects.html" style="color: var(--text); text-decoration: none; font-weight: 400">פרויקטים</a><a href="#clients" style="color: var(--text); text-decoration: none; font-weight: 400">לקוחות</a><button class="mk-theme" type="button" aria-label="מצב כהה" title="מצב כהה / בהיר"><svg class="mk-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="mk-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button><a class="mk-lang" href="index-en.html" hreflang="en" lang="en">EN</a>
 </nav>
 </div>
 </header>

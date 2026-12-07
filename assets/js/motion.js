@@ -1,5 +1,7 @@
 // אלמנטים דינמיים – מוקוסאי הנדסה. כל התנועה מושבתת כשהמשתמש ביקש להפחית תנועה.
 (function () {
+  var RTL = document.documentElement.dir !== 'ltr', SG = RTL ? 1 : -1, EN = !RTL;
+  window.MK = { RTL: RTL, SG: SG, EN: EN };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. כותרת עליונה דביקה שמתכווצת ומקבלת צל בגלילה
@@ -86,8 +88,8 @@
   });
   view.appendChild(track);
   var prev = document.createElement('button'), next = document.createElement('button');
-  prev.className = next.className = 'mk-arrow'; prev.setAttribute('aria-label', 'הקודם'); next.setAttribute('aria-label', 'הבא');
-  prev.innerHTML = '&#8250;'; next.innerHTML = '&#8249;';
+  prev.className = next.className = 'mk-arrow'; prev.setAttribute('aria-label', MK.EN ? 'Previous' : 'הקודם'); next.setAttribute('aria-label', MK.EN ? 'Next' : 'הבא');
+  prev.innerHTML = MK.RTL ? '&#8250;' : '&#8249;'; next.innerHTML = MK.RTL ? '&#8249;' : '&#8250;';
   wrap.appendChild(prev); wrap.appendChild(view); wrap.appendChild(next);
   grid.replaceWith(wrap);
   var n = tiles.length, x = 0, pull = 0, nudge = 0, hover = false, lastY = window.scrollY;
@@ -104,14 +106,14 @@
     x += base + pull + step; pull *= 0.9;
     var set = slideW() * n;
     if (set) { x = ((x % set) + set) % set; }
-    track.style.transform = 'translateX(' + x + 'px)';
+    track.style.transform = 'translateX(' + (MK.SG * x) + 'px)';
     requestAnimationFrame(tick);
   };
   var tx = null;
   view.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; hover = true; }, { passive: true });
-  view.addEventListener('touchmove', function (e) { if (tx === null) return; var nx = e.touches[0].clientX; x += nx - tx; tx = nx; }, { passive: true });
+  view.addEventListener('touchmove', function (e) { if (tx === null) return; var nx = e.touches[0].clientX; x += MK.SG * (nx - tx); tx = nx; }, { passive: true });
   view.addEventListener('touchend', function () { tx = null; hover = false; });
-  if (reduce) { next.onclick = function () { x += slideW(); track.style.transform = 'translateX(' + x + 'px)'; }; }
+  if (reduce) { next.onclick = function () { x += slideW(); track.style.transform = 'translateX(' + (MK.SG * x) + 'px)'; }; }
   requestAnimationFrame(tick);
 })();
 
@@ -126,8 +128,8 @@
   var view = document.createElement('div'); view.className = 'mk-view';
   var track = document.createElement('div'); track.className = 'mk-track';
   var prev = document.createElement('button'), next = document.createElement('button'), dots = document.createElement('div');
-  prev.className = next.className = 'mk-arrow'; prev.innerHTML = '&#8250;'; next.innerHTML = '&#8249;';
-  prev.setAttribute('aria-label', 'פרויקטים קודמים'); next.setAttribute('aria-label', 'פרויקטים הבאים'); dots.className = 'mk-dots';
+  prev.className = next.className = 'mk-arrow'; prev.innerHTML = MK.RTL ? '&#8250;' : '&#8249;'; next.innerHTML = MK.RTL ? '&#8249;' : '&#8250;';
+  prev.setAttribute('aria-label', MK.EN ? 'Previous projects' : 'פרויקטים קודמים'); next.setAttribute('aria-label', MK.EN ? 'Next projects' : 'פרויקטים הבאים'); dots.className = 'mk-dots';
   view.appendChild(track); wrap.appendChild(prev); wrap.appendChild(view); wrap.appendChild(next);
   outer.appendChild(wrap); outer.appendChild(dots);
   grid.replaceWith(outer);
@@ -146,7 +148,7 @@
   };
   var layout = function () {
     track.style.transition = reduce ? 'none' : 'transform .7s cubic-bezier(.6,0,.2,1)';
-    track.style.transform = 'translateX(' + (i * 100) + '%)';
+    track.style.transform = 'translateX(' + (MK.SG * i * 100) + '%)';
     [].forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : ''; });
   };
   var go = function (d) { i = (i + d + pages.length) % pages.length; layout(); };
@@ -154,7 +156,7 @@
   window.addEventListener('resize', build);
   var sx = null;
   view.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  view.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx > 0 ? 1 : -1); });
+  view.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(MK.SG * dx > 0 ? 1 : -1); });
 
   build();
   var timer = null, start = function () { if (!reduce) timer = setInterval(function () { go(1); }, 5000); };
