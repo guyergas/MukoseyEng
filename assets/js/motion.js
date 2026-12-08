@@ -73,7 +73,7 @@
 
 // 5. סרט לקוחות: נע ברציפות, גלילת העמוד "מושכת" אותו הצידה, חיצים מזיזים לוגו אחד
 (function () {
-  var first = document.querySelector('img[src*="clients/"]');
+  var first = [].filter.call(document.querySelectorAll('img[src*="clients/"]'), function (im) { return !im.closest('.mk-badge'); })[0];
   if (!first) return;
   var grid = first.parentElement.parentElement;
   var tiles = [].slice.call(grid.children);

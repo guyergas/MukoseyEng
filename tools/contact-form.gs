@@ -2,7 +2,7 @@
 // רץ בחשבון הגוגל של דני ושולח כל פנייה מהאתר למייל של בעל החשבון.
 // הוראות התקנה: tools/CONTACT-FORM.md
 
-const TO = Session.getEffectiveUser().getEmail();   // לשליחה לכתובת אחרת: const TO = 'danny@muk-eng.co.il';
+const TO = 'danny@muk-eng.co.il';   // לפי השאלון. לשליחה לבעל החשבון: Session.getEffectiveUser().getEmail()
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function doPost(e) {
