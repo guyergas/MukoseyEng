@@ -122,7 +122,7 @@ def projects(k):
     return out
 
 CAREER = '''<ul class="career">
-<li><span class="when">2022 עד היום</span><span>מנהל כללי, מוקוסאי הנדסה</span></li>
+<li><span class="when">2021 עד היום</span><span>מנהל כללי, מוקוסאי הנדסה</span></li>
 <li><span class="when">2017–2021</span><span>סגן מנהל אגף הנדסה, ואז מנהל אגף תכנון הנדסי בחטיבת תשתיות רכבת, נתיבי ישראל</span></li>
 <li><span class="when">2011–2017</span><span>מתכנן מוביל, גרונר ד.א.ל מהנדסים</span></li>
 <li><span class="when">2007–2012</span><span>תואר שני בהנדסה אזרחית, האוניברסיטה הטכנית בקושיצה</span></li>
@@ -170,7 +170,7 @@ pages["about.html"] = ("אודות וצוות | מוקוסאי הנדסה", "מ�
 page_top("אודות וצוות", "משרד תכנון תחבורה בניהול מהנדס שעבד גם בצד הלקוח.") +
 f'''<section class="content"><div class="wrap prose">
 <span class="strokes"></span>
-<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2022 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות.</p>
+<p class="lead" style="color:var(--ink)">מוקוסאי הנדסה בע"מ הוקמה ב-2021 על ידי דני מוקוסאי. המשרד מתכנן דרכים, צמתים ומסילות ומכין דוחות תנועה לתוכניות.</p>
 <p class="note">כאן יבואו סיפור ההקמה, מספר העובדים ותחומי העבודה, לפי השאלון.</p>
 </div></section>
 {danny(full=True)}
