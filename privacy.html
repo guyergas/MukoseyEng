@@ -31,8 +31,9 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:80px}@media (prefers-r
 .mk-send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.mk-send button{background:#F2B33D;color:#1C2B47;border:0;padding:14px 38px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border-radius:4px}.mk-send button:disabled{opacity:.6;cursor:wait}
 .mk-status{margin:0;color:#FFFFFF;font-size:15px}
 @media (max-width:700px){.mk-row{grid-template-columns:1fr}#contact h2{font-size:32px!important}}
+@media (max-width:1000px){.mk-whygrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:700px){.mk-whygrid{grid-template-columns:1fr!important}section [style*="repeat(4, minmax(0, 1fr))"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:700px){.mk-career li{grid-template-columns:1fr!important;gap:4px!important}}
-.mk-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}.mk-lang:hover{border-color:#F2B33D;color:#F2B33D}@media (max-width:700px){.mk-member{flex-direction:column;align-items:flex-start!important}}.mk-badge{transition:transform .3s}div:hover>.mk-badge{transform:translateY(-3px) scale(1.04)}.mk-para-empty{color:var(--muted)!important;font-style:italic}.mk-back{color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}.mk-back:hover{color:#F2B33D}html[dir=rtl] .mk-back::before{content:"→ "}html[dir=ltr] .mk-back::before{content:"← "}header nav,header [style*="gap"]{align-items:center}@media (max-width:700px){header [style*="gap"]{gap:9px!important;font-size:13px}.mk-theme,.mk-lang{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}}
+.mk-lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}.mk-lang:hover{border-color:#F2B33D;color:#F2B33D}@media (max-width:700px){.mk-member{flex-direction:column;align-items:flex-start!important}}.mk-badge{transition:transform .3s}div:hover>.mk-badge{transform:translateY(-3px) scale(1.04)}.mk-para-empty{color:var(--muted)!important;font-style:italic}@media (max-width:700px){.mk-facts{grid-template-columns:1fr!important}}.mk-back{color:var(--ink);text-decoration:none;font-size:16px;font-weight:500}.mk-back:hover{color:#F2B33D}html[dir=rtl] .mk-back::before{content:"→ "}html[dir=ltr] .mk-back::before{content:"← "}header nav,header [style*="gap"]{align-items:center}@media (max-width:700px){header [style*="gap"]{gap:9px!important;font-size:13px}.mk-theme,.mk-lang{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important}}
 </style>
 <link rel="alternate" hreflang="en" href="privacy-en.html"><link rel="alternate" hreflang="he" href="privacy.html">
 </head>
@@ -71,7 +72,7 @@ a[style*="padding: 16px"]:hover,a[style*="padding: 15px"]:hover,a[style*="paddin
 </style>
 <script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".mk-theme");if(b)b.onclick=function(){var d=document.documentElement,on=d.dataset.theme!=="dark";if(on)d.dataset.theme="dark";else delete d.dataset.theme;try{localStorage.setItem("mk-theme",on?"dark":"light")}catch(e){}}})</script>
 <script src="assets/js/form.js" defer></script>
-<script src="assets/js/motion.js?v=1796702707" defer></script><style>
+<script src="assets/js/motion.js?v=1796703029" defer></script><style>
 @media (max-width:900px){
  [style*="repeat(6"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  [style*="repeat(3"]{grid-template-columns:1fr!important}
